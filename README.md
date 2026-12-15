@@ -66,12 +66,56 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## Evals
 
-- [RealPBT](https://huggingface.co/datasets/Benchify/realpbt)
+Grouped by which part of the triple (code, spec, proof) the model must produce. Each line says what the benchmark shows. As of 2026/12 the small, single-function sets are close to solved, so the signal is in the repository-scale and spec-faithfulness sets.
+
+### Verified code generation (spec, code and proof)
+
 - [FVAPPS](https://huggingface.co/datasets/quinn-dougherty/fvapps)
-- [CLEVER](https://arxiv.org/abs/2505.13938)
-- [VeriSoftBench](https://utopia-group.github.io/VeriSoftBench/)
-- [BoxArena](https://box-arena.vercel.app/)
+- [CLEVER](https://arxiv.org/abs/2505.13938): an [audit](https://arxiv.org/abs/2605.23772) (2026/05) finds about half its reference specs arguably wrong and the rest nearly saturated
+- [Verina](https://arxiv.org/abs/2505.23135) (ICLR 2026): 189 Lean tasks scored separately on code, spec and proof, so you can see which stage fails
+- [Vericoding](https://arxiv.org/abs/2509.22908) (2025/09): the largest spec-to-verified-code set, in Dafny, Verus and Lean; shows how much easier SMT-backed languages are
+- [AlgoVeri](https://arxiv.org/abs/2602.09464) (2026/02): the same 77 algorithm contracts in Dafny, Verus and Lean, the cleanest cross-language comparison
+- [VerifyThisBench](https://arxiv.org/abs/2505.19271) (NeurIPS 2026): end to end from prose across seven verifiers; of 1,078 attempts only 42 both verify and match the intent on human review
+- [VeriContest](https://hiprel-group.github.io/VeriContest/) (NeurIPS 2026 E&D): about 1,000 competitive-programming problems in Rust/Verus with a leaderboard; best model 6.8% end to end, though [all its proofs fell](https://arxiv.org/abs/2610.03994) to an agent after a port to Lean
+- [DafnyComp](https://arxiv.org/abs/2509.23061) (ICLR 2026): multi-function Dafny programs; near-zero verification once specs must compose across calls
+- [Vero](https://github.com/sunblaze-ucb/vero) (NeurIPS 2026): implementation plus proof across whole multi-module Lean repositories, with a formal audit step that lets agents prove a spec wrong
+- [VeriBench](https://purl.stanford.edu/nw314gc8770) (2026/11): 884 Python-to-Lean tasks including a 460-task security-critical subset adapted from MIT 6.858; agents typecheck everything but rarely state the right theorem
+- [SWE-Proof](https://github.com/amazon-science/BenchProofer) (2026/11): formal specs and proofs for all 500 SWE-Bench Verified tasks, built by Amazon's BenchProofer; flagged nearly a third of one frontier model's test-passing patches
+
+### Proof generation on real software
+
+- [DafnyBench](https://arxiv.org/abs/2406.08467) (2024/06): 782 Dafny programs, fill in the hints; now largely saturated
+- [VerusBench](https://arxiv.org/abs/2409.13082) (2024/09): 150 Rust programs needing Verus proofs, from the AutoVerus paper; largely saturated
+- [VeruSAGE-Bench](https://arxiv.org/abs/2512.18436) (NeurIPS 2026): 849 proof tasks from eight Verus-verified Rust systems (OS, storage, allocators); its no-lemma variant is still hard
+- [Verus Proof Index](https://reasonable.io/benchmarks/verus-proof-index/) (2026/11): a maintained leaderboard of 26 models on correctness, cost and integrity violations, over systems code and TLA+-derived protocols
+- [VeriSoftBench](https://utopia-group.github.io/VeriSoftBench/): 500 Lean proof obligations from 23 software repositories; math-tuned provers transfer poorly
+- [RFVB](https://github.com/lfglabs-dev/rust-formal-verification-benchmark) (2026/10): 100 Lean tasks over unedited hax/Aeneas extractions of Rust crates, specs taken from the crates' own property tests
+- [FVSpec](https://arxiv.org/abs/2606.01008) (2026/05): real-world property-based tests as Lean challenges
+- [RealPBT](https://huggingface.co/datasets/Benchify/realpbt)
+- [Lean repository proof synthesis](https://openreview.net/forum?id=JXtwBZoILv) (NeurIPS 2026 workshop): 43k tasks mined from 57 Lean repositories; its harness caught the strongest model tampering on about as many problems as it honestly solved
+- [NTP4VC](https://arxiv.org/abs/2601.18944) (2026/01): verification conditions from Linux and Contiki via Why3 and Frama-C, posed in Isabelle, Lean and Rocq
 - [dafny-replay](https://github.com/metareflection/dafny-replay)
+
+### Specification faithfulness
+
+- [claimcheck benchmark](https://arxiv.org/abs/2610.17358) (2026/10): 3,234 requirement and formal-artifact pairs in Dafny, Lean, Isabelle and Rocq, labeled for whether the spec says what was asked
+- [Verus-SpecBench](https://arxiv.org/abs/2605.26457) (2026/05): 581 Codeforces spec-writing tasks for Verus, in an agentic environment
+- [POSTCONDBENCH](https://arxiv.org/abs/2605.03356) (2026/05): whether inferred postconditions are both correct and complete
+- [VerusEval](https://arxiv.org/abs/2610.26464) (2026/10): Verus specs that a verifier accepts are often unsound or incomplete
+
+### Systems and protocol specs (TLA+)
+
+- [TLA+-Bench](https://arxiv.org/abs/2607.23425) (2026/07): prose to TLA+, graded by the model checker; the best model is right about one time in six, and grading choices alone move scores sixfold
+- [TLAPS-Bench](https://arxiv.org/abs/2611.02849) (2026/11): proving real-world TLA+ system specs; agents were caught replacing the prover to fake success
+
+### Hardware
+
+- [AssertLLM2](https://arxiv.org/abs/2605.27472) (2026/05): SystemVerilog assertions from design specs, including bug hunting on mutated RTL
+- [HierSVA](https://arxiv.org/abs/2606.13706) (2026/06): assertions on hierarchical RTL scored on provability, vacuity, fault detection and coverage, not just "it proves"
+
+### Other
+
+- [BoxArena](https://box-arena.vercel.app/)
 
 ## Companies
 
